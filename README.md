@@ -17,15 +17,23 @@ Every skill is entered through its `SKILL.md` (the agent-facing index). `design-
 is, how it's organized, how to extend it. Start here only for the repo-level view; for anything
 about a specific skill, its own docs are authoritative.
 
+## Self-Learning with: Lessons
+[Lessons](https://github.com/PazsitZ/skills/blob/master/CLAUDE.learnings.md) : a small custom layer I built on top of Memory to turn the Agent into something that actively learns from its own mistakes. 
+Claude Native Memory remembers what your project is; 
+Lessons remembers what went wrong and how not to repeat it.
+
+[Make Your Harness Learn From Its Mistakes](https://dev.pazsitz.hu/make-your-harness-learn-from-its-mistakes/)
+walks through the native building blocks (`CLAUDE.md` / `AGENTS.md`, Skills, Hooks) as context,
+then Memory and Lessons, where the interesting part lives.
+
 ## curate-learnings
 
-The reasoning behind the design — what counts as a read and why the count is always an
-under-count, why eviction is the most defensive of the four verdicts, why promotion stays
-user-gated — is written up in
-[Teach Your Harness What to Forget](archive/20260806-teach-your-harness-to-forget.md).
+Heavily using Memories and Lessons are slowly will cost your context.
+[Curate-Learnings](https://github.com/PazsitZ/skills/blob/master/skills/curate-learnings/SKILL.md) are as a manual executable skill will handle this short and long term as well.
+
+The reasoning behind the design (what counts as a read, how the count, defensive eviction is working, why promotion stays user-gated) you can find below:
 
 The four verdicts, in short:
-
 - **merge** — 3+ learnings stating the same rule collapse into one themed file
 - **compact** — mature entry with an overlong index line: shorten the line, leave the body alone
 - **promote** — mature entry with recurring use: the rule moves into `CLAUDE.md` / `AGENTS.md`
@@ -34,9 +42,11 @@ The four verdicts, in short:
 Nothing is ever deleted, and nothing moves before you approve it. The skill never runs git; it
 lists the touched paths and leaves the commit to you.
 
+For more details: [Teach Your Harness What to Forget](https://dev.pazsitz.hu/teach-your-harness-what-to-forget/)
+
 ## Shared design principles
 
-`design-patterns` and `SOLID-principles` are built as a pair and follow the same conventions:
+[`Design Patterns`](https://github.com/PazsitZ/skills/blob/master/skills/design-patterns/README.md) and [`SOLID Principles`](https://github.com/PazsitZ/skills/blob/master/skills/SOLID-principles/README.md) are built as a pair and follow the same conventions:
 
 - **Symptom-first retrieval, not category-first browsing.** Both are meant to be searched from an
   observed code smell, not read cover-to-cover. Category (GoF creational/structural/behavioral,
